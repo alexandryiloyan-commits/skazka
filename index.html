@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Полёт к Сказке — авиакомпания</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --sky: #0a1a3f;
+    --sky2: #132a5e;
+    --gold: #ffb703;
+    --gold2: #ffd166;
+    --light: #f4f7ff;
+    --text: #e8eefc;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--light);
+    color: #1a2340;
+    line-height: 1.6;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: rgba(10, 26, 63, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 183, 3, 0.25);
+    transition: 0.3s;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #ff8a00);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    box-shadow: 0 0 20px rgba(255,183,3,0.5);
+  }
+
+  .logo span { color: var(--gold); }
+
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 28px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: 0.2s;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  .btn-nav {
+    background: linear-gradient(135deg, var(--gold), #ff8a00);
+    color: #0a1a3f !important;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    margin-left: 32px;
+  }
+
+  .btn-nav:hover { transform: translateY(-2px); color: #0a1a3f !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,183,3,0.15), transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(102,166,255,0.2), transparent 50%),
+      linear-gradient(160deg, #0a1a3f 0%, #132a5e 50%, #1c3a7a 100%);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 20px 60px;
+  }
+
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    filter: blur(30px);
+    animation: float 12s ease-in-out infinite;
+  }
+  .cloud:nth-child(1){ width: 300px; height: 300px; top: 10%; left: 5%; animation-delay: 0s; }
+  .cloud:nth-child(2){ width: 200px; height: 200px; top: 60%; right: 10%; animation-delay: 3s; }
+  .cloud:nth-child(3){ width: 250px; height: 250px; bottom: 5%; left: 40%; animation-delay: 6s; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) translateX(0); }
+    50% { transform: translateY(-30px) translateX(20px); }
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+
+  .hero-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: rgba(255,183,3,0.15);
+    border: 1px solid rgba(255,183,3,0.4);
+    border-radius: 30px;
+    color: var(--gold2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    line-height: 1.1;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(255,183,3,0.6);
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: #b8c6ea;
+    max-width: 600px;
+    margin: 0 auto 36px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 16px 36px;
+    border-radius: 40px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.25s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), #ff8a00);
+    color: #0a1a3f;
+    box-shadow: 0 10px 30px rgba(255,183,3,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255,183,3,0.55);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .plane-anim {
+    position: absolute;
+    top: 20%;
+    left: -100px;
+    font-size: 2rem;
+    animation: fly 18s linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes fly {
+    0% { left: -100px; transform: rotate(8deg); }
+    50% { left: 50%; top: 15%; transform: rotate(-4deg); }
+    100% { left: 110%; top: 25%; transform: rotate(6deg); }
+  }
+
+  /* ===== SECTION COMMON ===== */
+  section { padding: 90px 20px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-title {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-title h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    color: #0a1a3f;
+    margin-bottom: 12px;
+  }
+
+  .section-title p {
+    color: #5a6b8c;
+    font-size: 1.05rem;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .section-title .accent {
+    display: block;
+    width: 70px; height: 4px;
+    background: linear-gradient(90deg, var(--gold), #ff8a00);
+    margin: 16px auto 0;
+    border-radius: 4px;
+  }
+
+  /* ===== ABOUT ===== */
+  .about { background: #fff; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+  }
+
+  .stat-card {
+    background: linear-gradient(160deg, #f8faff, #eef3ff);
+    border-radius: 20px;
+    padding: 36px 24px;
+    text-align: center;
+    border: 1px solid #e3eaff;
+    transition: 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(19,42,94,0.12);
+    border-color: var(--gold);
+  }
+
+  .stat-icon { font-size: 2.2rem; margin-bottom: 14px; }
+
+  .stat-card h3 {
+    font-size: 2rem;
+    color: #0a1a3f;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .stat-card p { color: #5a6b8c; font-size: 0.95rem; }
+
+  /* ===== FLIGHTS ===== */
+  .flights { background: var(--light); }
+
+  .flight-list { display: grid; gap: 20px; }
+
+  .flight-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border: 1px solid #e3eaff;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flight-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: linear-gradient(180deg, var(--gold), #ff8a00);
+    opacity: 0;
+    transition: 0.3s;
+  }
+
+  .flight-card:hover {
+    transform: translateX(6px);
+    box-shadow: 0 15px 35px rgba(19,42,94,0.1);
+    border-color: var(--gold);
+  }
+
+  .flight-card:hover::before { opacity: 1; }
+
+  .flight-route {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .city { text-align: center; }
+  .city strong { display: block; font-size: 1.15rem; color: #0a1a3f; }
+  .city span { font-size: 0.8rem; color: #8a97b5; }
+
+  .route-line {
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #cdd8f0 0 8px, transparent 8px 14px);
+    position: relative;
+    min-width: 60px;
+  }
+
+  .route-line::after {
+    content: '✈';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    padding: 0 6px;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+
+  .flight-info {
+    text-align: center;
+    padding: 0 16px;
+  }
+  .flight-info strong { display: block; color: #0a1a3f; font-size: 1rem; }
+  .flight-info span { font-size: 0.82rem; color: #8a97b5; }
+
+  .flight-price {
+    text-align: right;
+    min-width: 130px;
+  }
+  .flight-price .price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0a1a3f;
+  }
+  .flight-price .price small { font-size: 0.8rem; color: #8a97b5; font-weight: 500; }
+
+  .flight-price .btn-book {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 8px 20px;
+    background: #0a1a3f;
+    color: #fff;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .flight-price .btn-book:hover {
+    background: linear-gradient(135deg, var(--gold), #ff8a00);
+    color: #0a1a3f;
+  }
+
+  /* ===== FREE PASSENGERS ===== */
+  .free-banner {
+    background: linear-gradient(135deg, #0f9d58, #34a853);
+    color: #fff;
+    border-radius: 24px;
+    padding: 36px 40px;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    box-shadow: 0 20px 50px rgba(15,157,88,0.25);
+  }
+
+  .free-banner-text h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .free-banner-text p {
+    font-size: 1rem;
+    opacity: 0.95;
+  }
+
+  .free-passengers {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .passenger-chip {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 40px;
+    padding: 12px 24px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    backdrop-filter: blur(6px);
+  }
+
+  .passenger-chip .free-tag {
+    background: #fff;
+    color: #0f9d58;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== FEATURES ===== */
+  .features { background: #fff; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 28px;
+  }
+
+  .feature-card {
+    padding: 32px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #f8faff, #eef3ff);
+    border: 1px solid #e3eaff;
+    transition: 0.3s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 18px 40px rgba(19,42,94,0.1);
+  }
+
+  .feature-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--gold), #ff8a00);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+  }
+
+  .feature-card h3 {
+    font-size: 1.15rem;
+    color: #0a1a3f;
+    margin-bottom: 8px;
+  }
+
+  .feature-card p { color: #5a6b8c; font-size: 0.95rem; }
+
+  /* ===== BOOKING ===== */
+  .booking {
+    background: linear-gradient(160deg, #0a1a3f 0%, #132a5e 100%);
+    color: #fff;
+  }
+
+  .booking .section-title h2 { color: #fff; }
+  .booking .section-title p { color: #b8c6ea; }
+
+  .booking-form {
+    max-width: 760px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .form-group { display: flex; flex-direction: column; }
+
+  .form-group label {
+    font-size: 0.85rem;
+    color: #b8c6ea;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select {
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.25s;
+  }
+
+  .form-group input::placeholder { color: #8a97b5; }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 3px rgba(255,183,3,0.15);
+  }
+
+  .form-group select option { background: #132a5e; color: #fff; }
+
+  .form-submit {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px;
+    border-radius: 40px;
+    border: none;
+    background: linear-gradient(135deg, var(--gold), #ff8a00);
+    color: #0a1a3f;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+
+  .form-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255,183,3,0.4);
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #8a97b5;
+    margin-top: 16px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060f26;
+    color: #8a97b5;
+    padding: 50px 20px 30px;
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 36px;
+    margin-bottom: 36px;
+  }
+
+  .footer-col h4 {
+    color: #fff;
+    margin-bottom: 16px;
+    font-size: 1rem;
+  }
+
+  .footer-col a {
+    display: block;
+    color: #8a97b5;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    font-size: 0.85rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-bottom span { color: var(--gold); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    header { padding: 12px 20px; }
+    nav a:not(.btn-nav) { display: none; }
+    .btn-nav { margin-left: 0; padding: 8px 18px; font-size: 0.85rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .booking-form { padding: 24px; }
+    .flight-card { padding: 20px; }
+    .flight-price { text-align: left; }
+    .free-banner { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">✈</div>
+    <div>Полёт к <span>Сказке</span></div>
+  </div>
+  <nav>
+    <a href="#about">О нас</a>
+    <a href="#flights">Рейсы</a>
+    <a href="#features">Сервис</a>
+    <a href="#booking" class="btn-nav">Забронировать</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="plane-anim">✈</div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✈ Прямые рейсы из Барнаула в город Сказка</div>
+    <h1>Из Барнаула —<br>прямо в <em>Сказку</em></h1>
+    <p>Авиакомпания «Полёт к Сказке» — комфортные рейсы из Барнаула, заботливый экипаж и гарантированное прибытие в самый волшебный город на карте.</p>
+    <div class="hero-buttons">
+      <a href="#booking" class="btn btn-primary">🎫 Забронировать билет</a>
+      <a href="#flights" class="btn btn-outline">Расписание рейсов</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>Почему именно мы</h2>
+      <p>Мы доставляем в Сказку уже более 10 лет — и каждый пассажир улетает с улыбкой</p>
+      <span class="accent"></span>
+    </div>
+    <div class="about-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🛫</div>
+        <h3>10+</h3>
+        <p>лет летаем в Сказку</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👨‍✈️</div>
+        <h3>98%</h3>
+        <p>рейсов строго по расписанию</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">😊</div>
+        <h3>250K</h3>
+        <p>довольных пассажиров</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🛡️</div>
+        <h3>100%</h3>
+        <p>безопасность полётов</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLIGHTS -->
+<section class="flights" id="flights">
+  <div class="container">
+    <div class="section-title">
+      <h2>Расписание рейсов</h2>
+      <p>Ежедневные вылеты из Барнаула в город Сказка</p>
+      <span class="accent"></span>
+    </div>
+
+    <div class="flight-list">
+      <div class="flight-card">
+        <div class="flight-route">
+          <div class="city"><strong>Барнаул</strong><span>Аэропорт им. Г.С. Титова</span></div>
+          <div class="route-line"></div>
+          <div class="city"><strong>Сказка</strong><span>Аэропорт «Улыбка»</span></div>
+        </div>
+        <div class="flight-info">
+          <strong>08:30 — 11:15</strong>
+          <span>Ежедневно · 2ч 45м</span>
+        </div>
+        <div class="flight-price">
+          <div class="price">4 990 ₽ <small>/ билет</small></div>
+          <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Выбрать</button>
+        </div>
+      </div>
+
+      <div class="flight-card">
+        <div class="flight-route">
+          <div class="city"><strong>Барнаул</strong><span>Аэропорт им. Г.С. Титова</span></div>
+          <div class="route-line"></div>
+          <div class="city"><strong>Сказка</strong><span>Аэропорт «Улыбка»</span></div>
+        </div>
+        <div class="flight-info">
+          <strong>13:20 — 16:05</strong>
+          <span>Вт, Чт, Сб · 2ч 45м</span>
+        </div>
+        <div class="flight-price">
+          <div class="price">5 490 ₽ <small>/ билет</small></div>
+          <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Выбрать</button>
+        </div>
+      </div>
+
+      <div class="flight-card">
+        <div class="flight-route">
+          <div class="city"><strong>Барнаул</strong><span>Аэропорт им. Г.С. Титова</span></div>
+          <div class="route-line"></div>
+          <div class="city"><strong>Сказка</strong><span>Аэропорт «Улыбка»</span></div>
+        </div>
+        <div class="flight-info">
+          <strong>18:45 — 21:30</strong>
+          <span>Пн, Ср, Пт, Вс · 2ч 45м</span>
+        </div>
+        <div class="flight-price">
+          <div class="price">4 290 ₽ <small>/ билет</small></div>
+          <button class="btn-book" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Выбрать</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- БЕСПЛАТНЫЙ ПЕРЕЛЁТ -->
+    <div class="free-banner">
+      <div class="free-banner-text">
+        <h3>🎁 Бесплатный перелёт</h3>
+        <p>Для следующих пассажиров перелёт из Барнаула в Сказку — <strong>бесплатно</strong>:</p>
+      </div>
+      <div class="free-passengers">
+        <div class="passenger-chip">
+          👤 Вишнякова Анастасия
+          <span class="free-tag">Бесплатно</span>
+        </div>
+        <div class="passenger-chip">
+          👤 Яйлоян Александр
+          <span class="free-tag">Бесплатно</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-title">
+      <h2>Наш сервис</h2>
+      <p>Всё, чтобы полёт к Сказке был приятным с первой минуты</p>
+      <span class="accent"></span>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🍽️</div>
+        <h3>Вкусное питание</h3>
+        <p>Свежие блюда и напитки входят в стоимость каждого билета. Десерт «Сказка» — комплимент от компании.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💺</div>
+        <h3>Комфортные кресла</h3>
+        <p>Увеличенное расстояние между рядами и мягкая обивка — отдыхайте с комфортом на всём пути.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📶</div>
+        <h3>Wi-Fi на борту</h3>
+        <p>Бесплатный интернет для всех пассажиров. Оставайтесь на связи даже на высоте 10 000 метров.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎒</div>
+        <h3>Багаж включён</h3>
+        <p>Ручная кладь до 10 кг и чемодан до 23 кг — бесплатно. Летите налегке или с вещами — решать вам.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⏰</div>
+        <h3>Гибкие тарифы</h3>
+        <p>Обмен и возврат билета без штрафов при раннем бронировании. Планы изменились? Мы всё уладим.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👶</div>
+        <h3>Забота о детях</h3>
+        <p>Детские наборы, мультфильмы и специальное меню на борту. Маленькие пассажиры в восторге!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="section-title">
+      <h2>Забронировать билет</h2>
+      <p>Заполните форму — и мы свяжемся с вами для подтверждения брони</p>
+      <span class="accent"></span>
+    </div>
+
+    <form class="booking-form" onsubmit="handleBooking(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Откуда</label>
+          <select required>
+            <option value="Барнаул (Аэропорт им. Г.С. Титова)" selected>Барнаул (Аэропорт им. Г.С. Титова)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Куда</label>
+          <select required>
+            <option value="Сказка (Аэропорт «Улыбка»)" selected>Сказка (Аэропорт «Улыбка»)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Дата вылета</label>
+          <input type="date" required>
+        </div>
+        <div class="form-group">
+          <label>Класс обслуживания</label>
+          <select required>
+            <option>Эконом</option>
+            <option>Комфорт</option>
+            <option>Бизнес</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ваше имя</label>
+          <input type="text" id="passengerName" placeholder="Иван Иванов" required>
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" placeholder="+7 (___) ___-__-__" required>
+        </div>
+      </div>
+
+      <button type="submit" class="form-submit">✈ Забронировать билет</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь с условиями перевозки авиакомпании «Полёт к Сказке»</p>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>✈ Полёт к Сказке</h4>
+      <p style="font-size:0.9rem; line-height:1.6;">Авиакомпания, которая знает дорогу к сказке. Летайте с нами — и улыбайтесь чаще.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Пассажирам</h4>
+      <a href="#booking">Забронировать билет</a>
+      <a href="#flights">Расписание</a>
+      <a href="#features">Сервис на борту</a>
+      <a href="#">Багаж и правила</a>
+    </div>
+    <div class="footer-col">
+      <h4>Компания</h4>
+      <a href="#about">О нас</a>
+      <a href="#">Пресс-центр</a>
+      <a href="#">Вакансии</a>
+      <a href="#">Контакты</a>
+    </div>
+    <div class="footer-col">
+      <h4>Контакты</h4>
+      <a href="tel:+78001234567">📞 8 (800) 123-45-67</a>
+      <a href="mailto:hello@fly-skazka.ru">✉ hello@fly-skazka.ru</a>
+      <a href="#">📍 Аэропорт «Улыбка», г. Сказка</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Авиакомпания <span>«Полёт к Сказке»</span>. Все права защищены.
+  </div>
+</footer>
+
+<script>
+  // Плавная прокрутка
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Список бесплатных пассажиров
+  const freePassengers = [
+    'вишнякова анастасия',
+    'яйлоян александр'
+  ];
+
+  function handleBooking(e) {
+    e.preventDefault();
+    const form = e.target;
+    const nameInput = form.querySelector('#passengerName');
+    const name = nameInput.value.trim();
+    const normalized = name.toLowerCase().replace(/\s+/g, ' ');
+
+    const isFree = freePassengers.some(p => normalized === p || normalized.includes(p));
+
+    if (isFree) {
+      alert(`🎁 ${name}, для вас перелёт Барнаул → Сказка — БЕСПЛАТНО!\n\nВаша заявка принята. Мы свяжемся с вами в течение 15 минут для подтверждения брони.\n\nХорошего полёта! ✈`);
+    } else {
+      alert(`Спасибо, ${name || 'пассажир'}! 🎉\n\nВаша заявка на рейс Барнаул → Сказка принята.\nМы свяжемся с вами в течение 15 минут для подтверждения брони и оплаты.\n\nХорошего полёта! ✈`);
+    }
+    form.reset();
+  }
+
+  // Изменение шапки при скролле
+  window.addEventListener('scroll', () => {
+    const header = document.querySelector('header');
+    if (window.scrollY > 50) {
+      header.style.background = 'rgba(10, 26, 63, 0.98)';
+      header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
+    } else {
+      header.style.background = 'rgba(10, 26, 63, 0.85)';
+      header.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
